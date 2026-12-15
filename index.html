@@ -154,6 +154,20 @@ nav a.logo svg{height:clamp(26px,3vw,38px);width:auto;display:block}
 .js .cover h2,.js .cover .tag{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .cover .tag{transition-delay:.12s}
 .js .cover.in h2,.js .cover.in .tag{opacity:1;transform:none}
+/* custom cursor: Figma-style arrow + name tag, morphs to a label pill on covers */
+html.cur-ready,html.cur-ready *{cursor:none!important}
+.cur-a,.cur-t{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s;--cur-f:#111;--cur-b:#fff}
+html.cur-on .cur-a,html.cur-on .cur-t{opacity:1}
+.cur-a svg{display:block;width:22px;height:22px;transform-origin:2px 2px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.cur-a svg path{fill:var(--cur-f);stroke:var(--cur-b);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.cur-a.hide svg{transform:scale(0);opacity:0}
+.cur-a.down svg{transform:scale(.82)}
+.cur-t span{display:block;white-space:nowrap;font:600 12px/1 "Bricolage Grotesque",system-ui,sans-serif;padding:6px 10px;border-radius:999px;background:var(--cur-f);color:var(--cur-b);transform:translate(16px,22px);transition:transform .28s cubic-bezier(.2,.7,.2,1),padding .28s,font-size .28s,background .2s,color .2s}
+.cur-t.empty{opacity:0!important}
+.cur-t.pill span{transform:translate(-50%,-50%);padding:15px 24px;font-size:15px}
+.cur-t.down span{transform:translate(16px,22px) scale(.92)}
+.cur-t.pill.sm span{padding:10px 17px;font-size:13px}
+.cur-t.pill.down span{transform:translate(-50%,-50%) scale(.92)}
 </style>
 </head>
 <body>
@@ -284,6 +298,48 @@ nav a.logo svg{height:clamp(26px,3vw,38px);width:auto;display:block}
   document.addEventListener('visibilitychange',t);
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)t()})},{threshold:.2}).observe(v)}
   t();
+})();
+</script>
+<script>
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,r=document.documentElement,b=document.body;
+  b.insertAdjacentHTML('beforeend','<div class="cur-a" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M2 2 L2 17 L6 13.2 L9 20 L12 18.8 L9.1 12.2 L14.5 12.2 Z"/></svg></div><div class="cur-t empty" aria-hidden="true"><span></span></div>');
+  var a=b.querySelector('.cur-a'),t=b.querySelector('.cur-t'),lab=t.firstChild,mood=document.querySelector('.mood');
+  var x=0,y=0,tx=0,ty=0,on=false,busy=false,cur=null;
+  function set(label,pill,f,c,sm){
+    if(lab.textContent!==label)lab.textContent=label;
+    t.classList.toggle('pill',pill);a.classList.toggle('hide',pill);t.classList.toggle('empty',!label);t.classList.toggle('sm',!!sm);
+    [a,t].forEach(function(n){if(f){n.style.setProperty('--cur-f',f);n.style.setProperty('--cur-b',c)}else{n.style.removeProperty('--cur-f');n.style.removeProperty('--cur-b')}});
+  }
+  function state(el){
+    var cover=el.closest&&el.closest('.cover');
+    if(cover){
+      var f=cover.style.getPropertyValue('--t').trim(),c=cover.style.getPropertyValue('--c').trim();
+      set(cover.target==='_blank'?'Live site \u2197':'View case study',true,f,c);cur=cover;return;
+    }
+    if(el.closest&&el.closest('.contact a.big')){set('Say hi \uD83D\uDC4B',true,'#fff','#0a0a0a');cur=null;return}
+    var ic=el.closest&&el.closest('.contact .row a');
+    if(ic){set(ic.target==='_blank'?'LinkedIn \u2197':'Email me \u2709\uFE0F',true,'#fff','#0a0a0a',true);cur=null;return}
+    if(el.closest&&el.closest('.dial')){set(mood?mood.textContent:'Pick my mood',false);cur=null;return}
+    set('',false);cur=null;
+  }
+  function tick(){
+    var k=rm?1:.18;tx+=(x-tx)*k;ty+=(y-ty)*k;
+    t.style.transform='translate3d('+tx+'px,'+ty+'px,0)';
+    if(Math.abs(x-tx)>.1||Math.abs(y-ty)>.1){requestAnimationFrame(tick)}else{busy=false}
+  }
+  document.addEventListener('mousemove',function(e){
+    x=e.clientX;y=e.clientY;
+    a.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    if(!on){on=true;tx=x;ty=y;r.classList.add('cur-ready','cur-on')}
+    r.classList.add('cur-on');
+    state(e.target);
+    if(!busy){busy=true;requestAnimationFrame(tick)}
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){r.classList.remove('cur-on')});
+  document.addEventListener('mousedown',function(){a.classList.add('down');t.classList.add('down')});
+  document.addEventListener('mouseup',function(){a.classList.remove('down');t.classList.remove('down')});
 })();
 </script>
 </body>
