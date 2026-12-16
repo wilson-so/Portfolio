@@ -61,8 +61,6 @@
       midOff();
     },{passive:true});
   });
-  /* fallback: if the exit click was swallowed, the first real mouse move afterwards brings the cursor back */
-  document.addEventListener('mousemove',function(){if(r.classList.contains('cur-mid')&&Date.now()-midT>600)midOff()},{passive:true});
   window.addEventListener('blur',midOff);
   document.addEventListener('mouseup',function(){a.classList.remove('down');t.classList.remove('down')});
 })();
