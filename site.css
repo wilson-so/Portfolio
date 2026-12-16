@@ -21,7 +21,7 @@ img{max-width:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ---- Nav (same as homepage) ---- */
-nav.top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);font-weight:600;background:var(--bg)}
+nav.top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);font-weight:600;background:var(--c);color:var(--t)}
 nav.top div{display:flex;gap:28px}
 nav.top a:hover{opacity:.55}
 nav.top a.logo{display:block;line-height:0}
@@ -46,13 +46,13 @@ nav.top a.logo img{height:clamp(26px,3vw,38px);width:auto;display:block}
 
 /* ---- Case study body: editorial 2-column sections ---- */
 .sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--pad);padding:clamp(56px,9vw,120px) var(--pad);border-bottom:1px solid var(--line);max-width:1500px;margin:0 auto}
-.sec>h2{margin:0;font-weight:800;font-size:clamp(2rem,4.4vw,4.2rem);line-height:.95;letter-spacing:-.04em;align-self:start;position:sticky;top:24px}
+.sec>h2{margin:0;font-weight:800;font-size:clamp(2rem,4.4vw,4.2rem);line-height:.95;letter-spacing:-.04em;align-self:start}
 .sec .body>*:first-child{margin-top:0}
 .sec p{margin:0 0 1.1em;max-width:60ch;font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.5}
 .sec p strong{font-weight:800}
 .sec h3{margin:clamp(40px,6vw,72px) 0 12px;font-weight:800;font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1.05;letter-spacing:-.03em}
 .sec .full{grid-column:1/-1}
-@media (max-width:900px){.sec{grid-template-columns:1fr;gap:24px}.sec>h2{position:static}}
+@media (max-width:900px){.sec{grid-template-columns:1fr;gap:24px}}
 
 /* ---- Lists ---- */
 .pain{margin:20px 0 0;padding-left:1.2em;max-width:60ch;font-size:clamp(1.05rem,1.4vw,1.25rem)}
