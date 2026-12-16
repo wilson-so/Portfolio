@@ -1,0 +1,38 @@
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,r=document.documentElement,b=document.body;
+  b.insertAdjacentHTML('beforeend','<div class="cur-a" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M2 2 L2 17 L6 13.2 L9 20 L12 18.8 L9.1 12.2 L14.5 12.2 Z"/></svg></div><div class="cur-t empty" aria-hidden="true"><span></span></div>');
+  var a=b.querySelector('.cur-a'),t=b.querySelector('.cur-t'),lab=t.firstChild;
+  var x=0,y=0,tx=0,ty=0,on=false,busy=false;
+  function set(label,pill,f,c,sm){
+    if(lab.textContent!==label)lab.textContent=label;
+    t.classList.toggle('pill',pill);a.classList.toggle('hide',pill);t.classList.toggle('empty',!label);t.classList.toggle('sm',!!sm);
+    [a,t].forEach(function(n){if(f){n.style.setProperty('--cur-f',f);n.style.setProperty('--cur-b',c)}else{n.style.removeProperty('--cur-f');n.style.removeProperty('--cur-b')}});
+  }
+  function state(el){
+    if(!el.closest){set('',false);return}
+    if(el.closest('.contact a.big')){set('Say hi \uD83D\uDC4B',true,'#fff','#0a0a0a');return}
+    var ic=el.closest('.contact .row a');
+    if(ic){set(ic.target==='_blank'?'LinkedIn \u2197':'Email me \u2709\uFE0F',true,'#fff','#0a0a0a',true);return}
+    var nx=el.closest('.next a');
+    if(nx){set(nx.classList.contains('r')?'Next project \u2192':'All projects',true,'#fff','#0a0a0a',true);return}
+    if(el.closest('.band .back')){set('Back',true,'#fff','#0a0a0a',true);return}
+    set('',false);
+  }
+  function tick(){
+    var k=rm?1:.18;tx+=(x-tx)*k;ty+=(y-ty)*k;
+    t.style.transform='translate3d('+tx+'px,'+ty+'px,0)';
+    if(Math.abs(x-tx)>.1||Math.abs(y-ty)>.1){requestAnimationFrame(tick)}else{busy=false}
+  }
+  document.addEventListener('mousemove',function(e){
+    x=e.clientX;y=e.clientY;
+    a.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    if(!on){on=true;tx=x;ty=y;r.classList.add('cur-ready','cur-on')}
+    r.classList.add('cur-on');
+    state(e.target);
+    if(!busy){busy=true;requestAnimationFrame(tick)}
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){r.classList.remove('cur-on')});
+  document.addEventListener('mousedown',function(){a.classList.add('down');t.classList.add('down')});
+  document.addEventListener('mouseup',function(){a.classList.remove('down');t.classList.remove('down')});
+})();
