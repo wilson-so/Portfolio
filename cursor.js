@@ -40,6 +40,14 @@
     if(!busy){busy=true;requestAnimationFrame(tick)}
   },{passive:true});
   document.addEventListener('mouseleave',function(){r.classList.remove('cur-on')});
-  document.addEventListener('mousedown',function(){a.classList.add('down');t.classList.add('down')});
+  /* middle-click autoscroll: hide the custom cursor so the browser's own scroll icon shows alone */
+  function midOff(){r.classList.remove('cur-mid')}
+  document.addEventListener('mousedown',function(e){
+    if(r.classList.contains('cur-mid')){midOff();return}
+    if(e.button===1){r.classList.add('cur-mid');return}
+    a.classList.add('down');t.classList.add('down');
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')midOff()});
+  window.addEventListener('blur',midOff);
   document.addEventListener('mouseup',function(){a.classList.remove('down');t.classList.remove('down')});
 })();
