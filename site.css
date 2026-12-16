@@ -107,3 +107,18 @@ figure.shot{margin-left:0;margin-right:0}
 .contact .row a:hover{color:#fff}
 .contact .row a{display:inline-flex;align-items:center;gap:8px}
 .contact .row svg{width:18px;height:18px;fill:currentColor;flex:none}
+
+/* custom cursor: Figma-style arrow + name tag, morphs to a label pill on covers */
+html.cur-ready,html.cur-ready *{cursor:none!important}
+.cur-a,.cur-t{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s;--cur-f:#111;--cur-b:#fff}
+html.cur-on .cur-a,html.cur-on .cur-t{opacity:1}
+.cur-a svg{display:block;width:22px;height:22px;transform-origin:2px 2px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.cur-a svg path{fill:var(--cur-f);stroke:var(--cur-b);stroke-width:1.5;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.cur-a.hide svg{transform:scale(0);opacity:0}
+.cur-a.down svg{transform:scale(.82)}
+.cur-t span{display:block;white-space:nowrap;font:600 12px/1 "Bricolage Grotesque",system-ui,sans-serif;padding:6px 10px;border-radius:999px;background:var(--cur-f);color:var(--cur-b);transform:translate(16px,22px);transition:transform .28s cubic-bezier(.2,.7,.2,1),padding .28s,font-size .28s,background .2s,color .2s}
+.cur-t.empty{opacity:0!important}
+.cur-t.pill span{transform:translate(-50%,-50%);padding:15px 24px;font-size:15px}
+.cur-t.down span{transform:translate(16px,22px) scale(.92)}
+.cur-t.pill.sm span{padding:10px 17px;font-size:13px}
+.cur-t.pill.down span{transform:translate(-50%,-50%) scale(.92)}
