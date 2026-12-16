@@ -1,3 +1,9 @@
+/* Back-to-top button: show after the first screen (works on touch devices too) */
+(function(){
+  var b=document.querySelector('.totop');if(!b)return;
+  function u(){b.classList.toggle('show',window.scrollY>window.innerHeight*.8)}
+  window.addEventListener('scroll',u,{passive:true});u();
+})();
 (function(){
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,r=document.documentElement,b=document.body;
@@ -14,6 +20,7 @@
     if(el.closest('.contact a.big')){set('Say hi \uD83D\uDC4B',true,'#fff','#0a0a0a');return}
     var ic=el.closest('.contact .row a');
     if(ic){set(ic.target==='_blank'?'LinkedIn \u2197':'Email me \u2709\uFE0F',true,'#fff','#0a0a0a',true);return}
+    if(el.closest('.totop')){set('Back to top \u2191',true,'#fff','#0a0a0a',true);return}
     var nx=el.closest('.next a');
     if(nx){set(nx.classList.contains('r')?'Next project \u2192':'All projects',true,'#fff','#0a0a0a',true);return}
     if(el.closest('.band .back')){set('Back',true,'#fff','#0a0a0a',true);return}
