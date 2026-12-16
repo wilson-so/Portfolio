@@ -40,14 +40,29 @@
     if(!busy){busy=true;requestAnimationFrame(tick)}
   },{passive:true});
   document.addEventListener('mouseleave',function(){r.classList.remove('cur-on')});
-  /* middle-click autoscroll: hide the custom cursor so the browser's own scroll icon shows alone */
-  function midOff(){r.classList.remove('cur-mid')}
+  /* middle-click autoscroll: hide the custom cursor so the browser's own scroll icon shows alone.
+     The browser swallows the click that ends autoscroll, so we listen for several exit signals. */
+  var midT=0;
+  function midOn(){midT=Date.now();r.classList.add('cur-mid');r.classList.remove('cur-on')}
+  function midOff(){if(!r.classList.contains('cur-mid'))return;r.classList.remove('cur-mid');r.classList.add('cur-on')}
   document.addEventListener('mousedown',function(e){
     if(r.classList.contains('cur-mid')){midOff();return}
-    if(e.button===1){r.classList.add('cur-mid');return}
+    if(e.button===1){midOn();return}
     a.classList.add('down');t.classList.add('down');
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')midOff()});
+  document.addEventListener('mouseup',function(e){
+    if(!r.classList.contains('cur-mid'))return;
+    if(e.button!==1||Date.now()-midT>450)midOff();   /* quick middle-click keeps autoscroll on; long hold-and-release ends it */
+  });
+  ['click','auxclick','wheel','keydown'].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      if(!r.classList.contains('cur-mid'))return;
+      if(ev==='auxclick'&&Date.now()-midT<450)return;
+      midOff();
+    },{passive:true});
+  });
+  /* fallback: if the exit click was swallowed, the first real mouse move afterwards brings the cursor back */
+  document.addEventListener('mousemove',function(){if(r.classList.contains('cur-mid')&&Date.now()-midT>600)midOff()},{passive:true});
   window.addEventListener('blur',midOff);
   document.addEventListener('mouseup',function(){a.classList.remove('down');t.classList.remove('down')});
 })();
