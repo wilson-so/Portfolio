@@ -129,3 +129,7 @@ html.cur-on .cur-a,html.cur-on .cur-t{opacity:1}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){.totop{transition:none}}
+
+/* middle-click autoscroll: show only the browser's own cursor */
+html.cur-ready.cur-mid,html.cur-ready.cur-mid *{cursor:auto!important}
+html.cur-mid .cur-a,html.cur-mid .cur-t{opacity:0!important}
